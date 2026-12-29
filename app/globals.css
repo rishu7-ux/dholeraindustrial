@@ -4019,3 +4019,9 @@ textarea {
 .premium-home #services .premium-service-card:hover .premium-service-link {
   color: #FF7A00 !important;
 }
+
+/* CMS Lexical tables in Industrial blog articles. */
+.industrial-blog-rich-content .lexical-table-container { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.industrial-blog-rich-content .lexical-table { width: max-content; min-width: 100%; }
+.industrial-blog-rich-content .lexical-table th, .industrial-blog-rich-content .lexical-table td { line-height: 1.55; }
+.industrial-blog-rich-content .lexical-table th p, .industrial-blog-rich-content .lexical-table td p { margin: 0; }

@@ -1,4 +1,5 @@
 import "server-only";
+import { getVercelOidcToken } from "@vercel/oidc";
 
 export type IndustrialBlog = {
   id: string | number;
@@ -6,6 +7,7 @@ export type IndustrialBlog = {
   slug: string;
   excerpt?: string | null;
   content?: string | null;
+  richContentHtml?: string | null;
   publishedAt?: string | null;
   imageUrl: string | null;
   imageAlt: string;
@@ -18,11 +20,18 @@ export const FALLBACK_BLOG_IMAGE = "/gallery/industrial Land.webp";
 async function loadBlogs(params = "") {
   const cmsUrl = process.env.PAYLOAD_CMS_URL?.replace(/\/$/, "");
   if (!cmsUrl) return [];
+  const testCms = "https://noida-phase1-crm-staging-qldkozzot-rishu7-uxs-projects.vercel.app";
+  if (process.env.VERCEL_ENV === "preview" && cmsUrl !== testCms) return [];
+  let headers: Record<string, string> = {};
+  if (process.env.VERCEL_ENV === "preview") {
+    try { headers = { "x-vercel-oidc-token": await getVercelOidcToken() }; } catch { return []; }
+  }
 
   try {
     const response = await fetch(
       `${cmsUrl}/api/industrial-blog-feed${params}`,
       {
+        headers,
         // Blog publishing is an editorial action, so do not serve a stale
         // feed after a post is changed from draft to published in the CMS.
         cache: "no-store",
